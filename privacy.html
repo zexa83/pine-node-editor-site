@@ -114,6 +114,7 @@
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="how-it-works.html">Tutorial</a>
+      <a href="guides.html">Guides</a>
       <a href="index.html#pricing">Pricing</a>
     </div>
     <a href="#" class="btn btn-primary js-install" title="Chrome Web Store — also works in Edge, Brave, Opera and other Chromium browsers">Add to Chrome</a>
@@ -123,7 +124,7 @@
 <div class="legal-hero">
   <div class="kicker">Legal</div>
   <h1>Privacy Policy</h1>
-  <div class="updated">Last updated: July 14, 2026</div>
+  <div class="updated">Last updated: October 13, 2026</div>
 </div>
 
 <div class="legal-content">
@@ -146,10 +147,19 @@ lives in your own browser:</p>
   local-only.</li>
   <li>Unsaved draft work is <strong>not</strong> synced across devices — only an explicit Save
   guarantees a graph survives a device change.</li>
+  <li><strong>Small usage counters</strong>, also in <code>chrome.storage.local</code> and never
+  sent to us: how many Free-plan generations with Pro nodes you've used this month (with short
+  fingerprints of those scripts — hashes, not the code — so regenerating the same script isn't
+  counted twice), whether you've dismissed the rating request, and whether you've seen the
+  "What's new" notes for the current version and the tip on pinning the extension.</li>
 </ul>
 
 <h2>2. What we do collect</h2>
 <ul>
+  <li><strong>Uninstall feedback (optional):</strong> when you remove the Extension, Chrome opens a
+  short page asking why. If you choose to answer, we store only the reason you pick, any text you
+  type and the Extension version — no email, IP address or other identifier. Closing the page
+  sends nothing.</li>
   <li><strong>Payment and license data:</strong> if you purchase a Pro subscription, your
   payment is handled entirely by <a href="https://polar.sh" target="_blank" rel="noopener">Polar.sh</a>,
   our Merchant of Record. Polar collects your email address and payment details to process the
@@ -183,7 +193,13 @@ lives in your own browser:</p>
   <li><strong>Google (Chrome Web Store / chrome.storage.sync / YouTube)</strong> — hosts the
   Extension for installation, provides the optional cross-device sync of named saves, and hosts
   the embedded tutorial video, each governed by your own Google account settings.</li>
-  <li><strong>Cloudflare</strong> — DNS and content delivery for pinenodeeditor.com.</li>
+  <li><strong>Cloudflare</strong> — DNS and content delivery for pinenodeeditor.com, and storage of
+  the optional uninstall feedback (Cloudflare Workers and D1).</li>
+  <li><strong>AI services you choose to use</strong> (for example ChatGPT, Claude, Gemini or
+  Grok) — the Extension never contacts them. The AI Assistant only copies a prompt to your
+  clipboard; if you paste it into an AI chat, its content (the node catalog, your request and,
+  in the Modify and Explain modes, your current graph) goes to that service under its own
+  privacy terms. We don't receive any of it.</li>
 </ul>
 
 <h2>5. Legal basis for processing (GDPR)</h2>
@@ -244,6 +260,8 @@ by updating the "Last updated" date above.</p>
     <div class="footer-row">
       <div>© <span id="year"></span> Pine Node Editor. All rights reserved.</div>
       <div class="footer-links">
+        <a href="guides.html">Guides</a>
+        <a href="changelog.html">Changelog</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
         <a href="index.html#contact">Contact</a>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can I trust my TradingView backtest? — Pine Node Editor</title>
+<meta name="description" content="Why simple TradingView strategies often backtest well, and quick checks for overfitting, market regime, trade count and intrabar fill assumptions — including ones that work on TradingView&#x27;s free plan.">
+<link rel="canonical" href="https://pinenodeeditor.com/guide-backtesting.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root {
+    --bg: #0e0f13;
+    --bg-alt: #14161c;
+    --bg-card: #1a1c22;
+    --bg-button: #2a2d36;
+    --bg-button-hover: #383c47;
+    --border: #2c2f39;
+    --text: #e8e9ed;
+    --text-muted: #8a8f9b;
+    --accent: #4fc3f7;
+    --accent-hover: #6fd1fb;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(14, 15, 19, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav {
+    max-width: 1120px; margin: 0 auto; padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--text); }
+  .logo-mark { width: 26px; height: 26px; flex: none; display: block; }
+  .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--text-muted); }
+  .nav-links a { color: var(--text-muted); }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--bg-button); color: var(--text);
+  }
+  .btn:hover { background: var(--bg-button-hover); text-decoration: none; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #07222c; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn.disabled { opacity: .55; cursor: default; pointer-events: none; }
+  @media (max-width: 700px) { .nav-links { display: none; } }
+
+  .legal-hero { max-width: 720px; margin: 0 auto; padding: 56px 24px 8px; text-align: center; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .legal-hero h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.6px; margin: 0 0 10px; }
+  .updated { font-size: 13px; color: var(--text-muted); }
+
+  .legal-content { max-width: 720px; margin: 0 auto; padding: 32px 24px 80px; }
+  .legal-content h2 { font-size: 20px; font-weight: 700; margin: 40px 0 12px; letter-spacing: -0.2px; }
+  .legal-content h2:first-child { margin-top: 0; }
+  .legal-content p { color: var(--text-muted); font-size: 15px; margin: 0 0 14px; }
+  .legal-content ul { color: var(--text-muted); font-size: 15px; margin: 0 0 14px; padding-left: 22px; }
+  .legal-content li { margin-bottom: 8px; }
+  .legal-content strong { color: var(--text); }
+  .legal-content h3 { font-size: 16px; font-weight: 700; margin: 26px 0 10px; color: var(--text); }
+  .legal-content code { background: var(--bg-card); border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; font-size: 13px; color: #c9e8ff; }
+  .legal-content pre { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; color: #c9e8ff; margin: 0 0 14px; }
+  .legal-content pre code { background: none; border: 0; padding: 0; }
+  .legal-content ol { color: var(--text-muted); font-size: 15px; margin: 0 0 14px; padding-left: 22px; }
+  .table-wrap { overflow-x: auto; margin: 0 0 14px; }
+  .legal-content table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .legal-content th, .legal-content td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .legal-content th { color: var(--text); font-weight: 600; }
+  .legal-content td { color: var(--text-muted); }
+  .guide-list { list-style: none; padding: 0 !important; display: grid; gap: 12px; }
+  .guide-list li { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin: 0 !important; }
+  .guide-list a { font-weight: 700; font-size: 16px; }
+  .guide-list p { margin: 4px 0 0 !important; font-size: 14px !important; }
+  .see-also { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-muted); }
+  .callout {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; font-size: 14px; color: var(--text-muted); margin: 0 0 14px;
+  }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0; }
+  .footer-row {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--text-muted);
+  }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { color: var(--text-muted); }
+  .footer-links a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html" class="logo">
+      <svg class="logo-mark" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1a1c22"/>
+            <stop offset="1" stop-color="#0b0d12"/>
+          </linearGradient>
+        </defs>
+        <rect width="128" height="128" rx="28" fill="url(#logoGrad)"/>
+        <g stroke="#4fc3f7" stroke-width="6" stroke-linecap="round" opacity="0.55">
+          <line x1="38" y1="90" x2="64" y2="46"/>
+          <line x1="64" y1="46" x2="93" y2="73"/>
+        </g>
+        <circle cx="38" cy="90" r="13.5" fill="#4fc3f7"/>
+        <circle cx="64" cy="46" r="13.5" fill="#4fc3f7"/>
+        <circle cx="93" cy="73" r="13.5" fill="#4fc3f7"/>
+      </svg>
+      Pine Node Editor
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html">Tutorial</a>
+      <a href="guides.html">Guides</a>
+      <a href="index.html#pricing">Pricing</a>
+    </div>
+    <a href="#" class="btn btn-primary js-install" title="Chrome Web Store — also works in Edge, Brave, Opera and other Chromium browsers">Add to Chrome</a>
+  </nav>
+</header>
+
+<div class="legal-hero">
+  <div class="kicker">Guide</div>
+  <h1>Can I trust this backtest?</h1>
+  <div class="updated">Telling a real edge from a lucky fit.</div>
+</div>
+
+<div class="legal-content">
+<p>If almost every simple strategy you try ends up profitable after some tuning, be suspicious. The strategies generated by Pine Node Editor don't look into the future: signals use closed bars, entries fill on the next bar's open, commission and slippage are included, and higher-timeframe data always comes from the last <em>completed</em> bar. The usual causes of a too-good backtest are elsewhere.</p>
+
+<h2>Common reasons a backtest looks better than reality</h2>
+<h3>Tuning on the same data you judge</h3>
+<p>Adjusting parameters until the result turns green finds settings that fit <em>this</em> stretch of history. They often stop working on new data. This is the most common trap.</p>
+<h3>The market went one way</h3>
+<p>Long-only strategies look great while the market rises. Compare with <strong>Buy &amp; Hold</strong> in the Strategy Tester: if simply holding did better, the strategy didn't add much.</p>
+<h3>Too few trades</h3>
+<p>Twenty profitable trades can be luck. Look at the trade count before the profit.</p>
+<h3>What happens inside a bar</h3>
+<p>The backtester doesn't know the real price path inside a bar. When take-profit and stop-loss fall in the same bar it assumes an order, and tight trailing stops tend to look better than they will live. TradingView's Bar Magnifier (paid plans) uses lower-timeframe data to reduce this.</p>
+
+<h2>Quick checks (free plan friendly)</h2>
+<ol>
+  <li><strong>Hold some data back.</strong> In the Strategy Settings node, enable <em>Limit backtest dates</em>, tune on the first part of the history only, then test the unchanged settings on the rest. This works on any TradingView plan: the dates are part of the strategy's code. (The date range picker in TradingView's own Strategy Tester is Deep Backtesting, a paid-plan feature.)</li>
+  <li><strong>Try other symbols and timeframes</strong> with the same settings.</li>
+  <li><strong>Try a falling market.</strong> Pick a pair that dropped over the period. A trend filter should mostly stay out instead of losing heavily.</li>
+  <li><strong>Need more history?</strong> Without Deep Backtesting, the backtest runs on the bars loaded on the chart, and the plan limits how many bars that is, not how many years. The same logic on a daily chart (with a weekly higher-timeframe filter) therefore covers several years, including bear markets, where a 15-minute chart covers only weeks.</li>
+  <li><strong>Make costs harsher.</strong> Raise slippage to a few ticks and avoid very tight trailing stops. A result that collapses was living on the backtester's assumptions.</li>
+  <li><strong>Forward-test.</strong> Let the strategy run on live data — on paper or with a minimal size — before trusting it with real money.</li>
+</ol>
+
+<h2>Compare with buy &amp; hold, fairly</h2>
+<p>A strategy that is in a long most of the time will show a big profit in any rising market: that's the market, not the strategy. Two places in TradingView's Strategy Tester show what simply buying and holding would have done:</p>
+<ul>
+  <li>the <strong>Buy and hold</strong> line on the performance chart (the eye icon next to it switches it on);</li>
+  <li>the <strong>Buy &amp; hold return</strong> row in the metrics table, next to Net profit and Max drawdown.</li>
+</ul>
+<p>Make the sizes match first. Buy &amp; hold puts the whole capital in once, while a strategy from the editor enters with 10% of equity by default, so its profit is naturally about ten times smaller even when it trades well. For a fair comparison set <em>Position size</em> to 100 (% of equity) in the Strategy Settings node, or scale the result in your head.</p>
+<p>Then read it plainly: clearly above buy &amp; hold with a similar or smaller drawdown is worth a closer look; about the same or below means the strategy mostly rode the market; below in profit but with a much smaller drawdown can still be useful, as a way to take less risk. A condition that is always true (the editor marks it in amber) turns a strategy into exactly this kind of always-in-the-market baseline.</p>
+
+<h2>Check that a higher-timeframe filter isn't peeking</h2>
+<p>Connect a Plot node to the Higher Timeframe node's output and look at a lower timeframe. A 4H value on a 15m chart should stay flat for 16 bars and change only when a new 4H bar opens. That's how you can see it uses completed bars only.</p>
+
+<div class="callout">Past results don't guarantee future performance. Pine Node Editor generates code from the logic you define; it doesn't give trading advice.</div>
+<p class="see-also">More guides: <a href="guides.html">all guides</a> · <a href="how-it-works.html">step-by-step tutorial</a> · <a href="changelog.html">what's new</a></p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <div>© <span id="year"></span> Pine Node Editor. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="guides.html">Guides</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var CHROME_STORE_URL = 'https://chromewebstore.google.com/detail/pine-node-editor/olemagaijdihojihbolpjdfgeneikojc';
+
+  document.querySelectorAll('.js-install').forEach(function (a) {
+    a.href = CHROME_STORE_URL;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+</script>
+
+</body>
+</html>

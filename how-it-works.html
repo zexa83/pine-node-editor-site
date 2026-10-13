@@ -575,6 +575,7 @@ kbd{
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="how-it-works.html" style="color:var(--text)">How it works</a>
+      <a href="guides.html">Guides</a>
       <a href="index.html#pricing">Pricing</a>
     </div>
     <a href="#" class="btn btn-primary js-install" title="Chrome Web Store — also works in Edge, Brave, Opera and other Chromium browsers">Add to Chrome</a>
@@ -672,6 +673,7 @@ kbd{
       <p>The panel on the left lists all available nodes grouped by category. Drag any node onto the canvas — it appears exactly where you drop it.</p>
       <p>Free nodes are available immediately. <strong style="color:var(--pro)">PRO</strong> nodes are unlocked with a license key and marked with a green badge.</p>
       <p>You can also <strong>right-click</strong> anywhere on the canvas to get the same node list.</p>
+      <p>An indicator that reads a price (EMA, RSI, MACD…) wires itself to the <strong>Price Source</strong>; one is added if the canvas has none. And <strong>File → New strategy</strong> starts you with the essentials already in place: a Price Source, a Long Signal with its Risk Config (so the stop-loss is there from the start) and Strategy Settings.</p>
     </div>
     <div class="step-vis">
       <div class="vis-bar">
@@ -721,7 +723,8 @@ kbd{
       <div class="step-num">Step 3</div>
       <h2>Wire nodes by dragging between ports</h2>
       <p>Every node has <strong>input ports</strong> on the left side and <strong>output ports</strong> on the right. Drag from an output dot to an input dot to create a connection.</p>
-      <p>Port colours tell you what type of data flows through: <span style="color:var(--p-series)">blue = series</span>, <span style="color:var(--p-bool)">purple = boolean</span>, <span style="color:var(--p-config)">green = config</span>. Mismatched types won't connect.</p>
+      <p>Port colours tell you what type of data flows through: <span style="color:var(--p-series)">blue = series</span>, <span style="color:var(--p-bool)">purple = boolean</span>, <span style="color:var(--p-config)">green = config</span>. Mismatched types won't connect, and the editor says what goes in between (e.g. a Compare between RSI and a signal).</p>
+      <p>The editor checks the strategy while you build. A <strong style="color:#e57373">red outline</strong> means a node still breaks one of TradingView's rules (say, an input not connected yet); an <strong style="color:#ffb74d">amber</strong> one means it compiles but probably isn't what you meant, like a filter that is always true. The status in the toolbar shows <em>Ready</em> or what's left, and a click lists it.</p>
       <p>Click an existing wire to delete it. Reconnecting an input port automatically replaces the old wire.</p>
     </div>
     <div class="step-vis">
@@ -871,7 +874,7 @@ v_n1_value = <span class="fn">ta.ema</span>(close, v_n1_period)
       <div class="tip-card">
         <div class="tip-icon">📋</div>
         <h3>Start from a template</h3>
-        <p>Click <strong>Templates</strong> in the toolbar to load a ready-made strategy — EMA Crossover, RSI Bounce, Donchian Breakout. Edit it, don't build from scratch.</p>
+        <p>Choose <strong>File → New from template…</strong> to load a ready-made strategy — EMA Crossover, RSI Bounce, Donchian Breakout. Edit it, don't build from scratch.</p>
       </div>
       <div class="tip-card">
         <div class="tip-icon">🎲</div>
@@ -891,12 +894,27 @@ v_n1_value = <span class="fn">ta.ema</span>(close, v_n1_period)
       <div class="tip-card">
         <div class="tip-icon">🔔</div>
         <h3>Alerts are automatic</h3>
-        <p>Every Long / Short / Exit signal node generates an <code style="color:var(--accent)">alert()</code> call in the script. Set up a TradingView alert on "Alert() function calls" without editing code.</p>
+        <p>Every Long / Short / Exit signal node generates an <code style="color:var(--accent)">alert()</code> call in the script. Create a TradingView alert with "alert() function calls only" — no code editing. Messages are ready-made JSON for trading bots: see the <a href="guide-webhook-alerts.html">webhook guide</a>.</p>
       </div>
       <div class="tip-card">
         <div class="tip-icon">💾</div>
         <h3>Save and export</h3>
-        <p>Save named strategies with <strong>Save</strong>. Graphs live only in this browser, so if you want a real backup or want to move a strategy to another machine, <strong>Export</strong> it to a <code style="color:var(--accent)">.json</code> file (Pro) and <strong>Import</strong> it wherever you need it.</p>
+        <p>Save named strategies with <strong>File → Save</strong> (or Ctrl+S); the same menu lists everything you saved. Graphs live only in this browser, so if you want a real backup or want to move a strategy to another machine, <strong>Export</strong> it to a <code style="color:var(--accent)">.json</code> file (Pro) and <strong>Import</strong> it wherever you need it (Import is free, so anyone can load a shared or tutorial graph).</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">▦</div>
+        <h3>See why it entered</h3>
+        <p>Add the <strong>Dashboard</strong> node (Pro) and the chart gets a panel with each entry condition marked ✓ or ✗ on the latest bar, the strategy's open position, and stop-loss / take-profit lines while a trade is open.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">⚖</div>
+        <h3>Leverage lives in the editor</h3>
+        <p>Set it in <strong>Strategy Settings</strong>: its panel shows what that means in money (size of each entry, margin, how far away liquidation is). TradingView's own Leverage field changes only the margin, not the position size.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📈</div>
+        <h3>Compare with buy &amp; hold</h3>
+        <p>A strategy that is almost always in a long will look great in a rising market. Before trusting a backtest, compare it with simply holding: see the <a href="guide-backtesting.html">backtesting guide</a>.</p>
       </div>
     </div>
   </div>
@@ -914,7 +932,7 @@ v_n1_value = <span class="fn">ta.ema</span>(close, v_n1_period)
 </div>
 
 <footer>
-  <div>© <span id="year">2026</span> Pine Node Editor &nbsp;·&nbsp; <a href="index.html">Home</a> &nbsp;·&nbsp; <a href="index.html#contact">Contact</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a></div>
+  <div>© <span id="year">2026</span> Pine Node Editor &nbsp;·&nbsp; <a href="index.html">Home</a> &nbsp;·&nbsp; <a href="index.html#contact">Contact</a> &nbsp;·&nbsp; <a href="guides.html">Guides</a> &nbsp;·&nbsp; <a href="changelog.html">Changelog</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a></div>
 </footer>
 
 <script>

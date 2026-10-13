@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changelog — Pine Node Editor</title>
+<meta name="description" content="What changed in each version of Pine Node Editor, the visual no-code Pine Script strategy builder for TradingView: new nodes, fixes and webhook changes.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root {
+    --bg: #0e0f13;
+    --bg-alt: #14161c;
+    --bg-card: #1a1c22;
+    --bg-button: #2a2d36;
+    --bg-button-hover: #383c47;
+    --border: #2c2f39;
+    --text: #e8e9ed;
+    --text-muted: #8a8f9b;
+    --accent: #4fc3f7;
+    --accent-hover: #6fd1fb;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(14, 15, 19, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav {
+    max-width: 1120px; margin: 0 auto; padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--text); }
+  .logo-mark { width: 26px; height: 26px; flex: none; display: block; }
+  .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--text-muted); }
+  .nav-links a { color: var(--text-muted); }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--bg-button); color: var(--text);
+  }
+  .btn:hover { background: var(--bg-button-hover); text-decoration: none; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #07222c; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn.disabled { opacity: .55; cursor: default; pointer-events: none; }
+  @media (max-width: 700px) { .nav-links { display: none; } }
+
+  .legal-hero { max-width: 720px; margin: 0 auto; padding: 56px 24px 8px; text-align: center; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .legal-hero h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.6px; margin: 0 0 10px; }
+  .updated { font-size: 13px; color: var(--text-muted); }
+
+  .legal-content { max-width: 720px; margin: 0 auto; padding: 32px 24px 80px; }
+  .legal-content h2 { font-size: 20px; font-weight: 700; margin: 40px 0 12px; letter-spacing: -0.2px; }
+  .legal-content h2:first-child { margin-top: 0; }
+  .legal-content p { color: var(--text-muted); font-size: 15px; margin: 0 0 14px; }
+  .legal-content ul { color: var(--text-muted); font-size: 15px; margin: 0 0 14px; padding-left: 22px; }
+  .legal-content li { margin-bottom: 8px; }
+  .legal-content strong { color: var(--text); }
+  .legal-content h3 { font-size: 15px; font-weight: 700; margin: 22px 0 8px; color: var(--text); }
+  .version-date { font-size: 13px; font-weight: 400; color: var(--text-muted); margin-left: 8px; }
+  .callout {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; font-size: 14px; color: var(--text-muted); margin: 0 0 14px;
+  }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0; }
+  .footer-row {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--text-muted);
+  }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { color: var(--text-muted); }
+  .footer-links a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html" class="logo">
+      <svg class="logo-mark" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1a1c22"/>
+            <stop offset="1" stop-color="#0b0d12"/>
+          </linearGradient>
+        </defs>
+        <rect width="128" height="128" rx="28" fill="url(#logoGrad)"/>
+        <g stroke="#4fc3f7" stroke-width="6" stroke-linecap="round" opacity="0.55">
+          <line x1="38" y1="90" x2="64" y2="46"/>
+          <line x1="64" y1="46" x2="93" y2="73"/>
+        </g>
+        <circle cx="38" cy="90" r="13.5" fill="#4fc3f7"/>
+        <circle cx="64" cy="46" r="13.5" fill="#4fc3f7"/>
+        <circle cx="93" cy="73" r="13.5" fill="#4fc3f7"/>
+      </svg>
+      Pine Node Editor
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html">Tutorial</a>
+      <a href="guides.html">Guides</a>
+      <a href="index.html#pricing">Pricing</a>
+    </div>
+    <a href="#" class="btn btn-primary js-install" title="Chrome Web Store — also works in Edge, Brave, Opera and other Chromium browsers">Add to Chrome</a>
+  </nav>
+</header>
+
+<div class="legal-hero">
+  <div class="kicker">Updates</div>
+  <h1>Changelog</h1>
+  <div class="updated">What changed in each version of the extension.</div>
+</div>
+
+<div class="legal-content">
+
+<h2>0.2.0 <span class="version-date">October 2026</span></h2>
+
+<h3>New</h3>
+<ul>
+  <li><strong>AI Assistant.</strong> Describe a strategy in plain words, paste the prompt into ChatGPT, Claude, Gemini or Grok, and paste the reply back. The editor checks the graph, fixes small slips, and describes in plain words what the strategy will do before you load it. Also modifies an existing graph (with a preview of every change) or explains it. No API key needed.</li>
+  <li><strong>Try Pro for free:</strong> the Free plan includes 5 generations a month of strategies that use Pro nodes.</li>
+  <li><strong>Higher Timeframe</strong> (Pro): compute any indicator on a higher timeframe, e.g. a 4H EMA 200 trend filter on a 15m chart. It always uses the last completed higher-timeframe bar, so there is no lookahead and no repainting.</li>
+  <li><strong>Position State</strong> (Pro): in long / in short, bars in the trade and open profit %, for time-based exits and more.</li>
+  <li><strong>Rising / Falling</strong> (Pro): true when a series has risen or fallen for N bars.</li>
+  <li><strong>Value N Bars Ago</strong>: a series' value N bars ago and the change since, e.g. "RSI is rising".</li>
+  <li><strong>Crossover against a fixed level</strong>, e.g. RSI crossing above 30, without extra nodes.</li>
+  <li><strong>Exit Signal for one side:</strong> close only longs or only shorts.</li>
+  <li>The plain-language reading of a strategy, with warnings about likely mistakes, is also on the AI Assistant's Explain tab.</li>
+</ul>
+
+<h3>Changed</h3>
+<ul>
+  <li><strong>Take-Profit with Trailing Stop:</strong> when both are set, Take-Profit is now the level where trailing switches on, instead of a separate limit order that made the trailing stop rarely matter. Strategies saved with both will exit differently.</li>
+  <li><strong>Dashboard</strong> (Pro): a panel on the chart with every entry condition marked ✓ or ✗ on the latest bar, so you can see why the strategy did or didn't enter, plus the open position with its P/L, and the stop-loss, take-profit and trailing-activation lines drawn while a trade is open.</li>
+  <li><strong>Value scales:</strong> the editor knows that a price is always above 0, RSI lives between 0 and 100, Williams %R between −100 and 0, and so on. A condition that can never or always be true (EMA > 0, RSI > 150) or that compares different scales (RSI against a price) is marked while you build.</li>
+  <li><strong>Live checks while you build.</strong> A node that breaks one of TradingView's rules is outlined in red the moment it happens (with what to fix in its properties), and a likely logic mistake in amber. The toolbar shows "Ready", "to check" or "to fix"; click it for the list. A wire that can't connect now says why.</li>
+  <li><strong>File menu:</strong> New, templates, Save, Import, Export and your saved graphs moved under File, so the toolbar fits on a laptop screen. Ctrl+S saves.</li>
+  <li><strong>New strategy</strong> starts from a skeleton instead of an empty canvas: Price Source, a Long Signal already wired to a Risk Config (so the stop-loss is there from the start) and Strategy Settings. The toolbar shows the next step. "Blank canvas" is still in the File menu.</li>
+  <li>An indicator you add (EMA, RSI, MACD…) is wired to the Price Source by itself; if there is none, one is added next to it. Move the wire to compute it on something else, e.g. an EMA of RSI.</li>
+  <li>Import, Signal Delay and the RSI Oversold Bounce template are now free.</li>
+  <li>A rare request to rate the extension, shown as a small bar after a few generations and easy to turn off.</li>
+  <li>A one-time tip on pinning the extension to the toolbar, shown only if it isn't pinned.</li>
+  <li>The license window links to the customer portal, where existing subscribers find their key.</li>
+  <li>After an uninstall, Chrome opens a short optional page asking why. Answers are anonymous.</li>
+</ul>
+
+<h3>Fixed</h3>
+<ul>
+  <li>Oscillators (RSI, Stochastic, MACD and others) shown on the chart get their own pane instead of flattening the candles. If indicators land in the wrong pane after pasting new code over an old script, remove the strategy from the chart and add it again.</li>
+  <li><strong>Take-profit, stop-loss and trailing now work on the bar a trade opens on.</strong> Before, they only took effect from the next bar, so a stop hit on the entry bar was missing from the backtest. Backtests of existing strategies can change after regenerating.</li>
+  <li>Strategies with the CCI or MFI node failed to compile in TradingView (including some Randomizer results). Fixed.</li>
+  <li><strong>VWAP</strong> with Period 0 is now the standard VWAP that restarts every session, as on TradingView. Before, it was a running total from the first bar on the chart, so its value depended on how much history your TradingView plan loads.</li>
+  <li>On a symbol without volume data (most indices), strategies with VWAP, Volume Ratio, OBV or MFI now stop with a clear message instead of silently never trading.</li>
+  <li>A backslash or a line break in a label, the strategy name or a custom alert message (e.g. multi-line JSON from a bot's docs) no longer breaks the script.</li>
+  <li>Randomizer: the VWAP and ATR ideas now work on any market and timeframe (they relied on moves or thresholds that some markets never reach), a session filter is shown in the strategy name, and SuperTrend flips no longer get a false "check this is intended" warning.</li>
+  <li>Ichimoku's cloud_top / cloud_bottom were one bar behind TradingView's own Ichimoku; they now match it.</li>
+  <li>Strategy Settings: the backtest dates are empty by default, picked from a calendar, and either one may stay empty: no start date means from the first bar, no end date means up to the latest one. Before, a preset end date of 2026-12-31 would have quietly stopped a strategy from trading after that day. Dates outside the history loaded on the chart now stop the script with a message saying so, instead of an empty report.</li>
+  <li>When the long and the short condition are both true on the same bar, neither side enters. Before, TradingView opened the long and reversed it into the short at once, and a bot got "buy" and "sell" together.</li>
+  <li>Two signals with the same label (e.g. two "Long") no longer share one order: the second becomes "Long 2" with its own take-profit and stop-loss.</li>
+  <li><strong>ATR stops</strong> now use the ATR of the bar the trade was signalled on for the whole trade. Before, they followed the live ATR, so a stop could drift away from price when volatility rose.</li>
+  <li><strong>Leverage</strong> in Strategy Settings now sets the matching margin (e.g. 5% at 20x), and the properties panel shows what the settings mean in money: the size of each entry, the margin and how far away liquidation is. Before, TradingView treated the bigger position as unaffordable and cut it with simulated margin calls, so leveraged backtests were wrong.</li>
+  <li>A Math node with the constant 0 (e.g. max(x, 0)) used 1 instead, and a Background Color with transparency 0 used 90.</li>
+  <li>A Script Input whose default was outside its own min/max no longer breaks compilation.</li>
+  <li>The arrows on a node's number field now change a period by 1. Before, they changed it by 0.1, and a period like 21.1 made TradingView reject the script. Whole-number fields also show without decimals.</li>
+  <li>Dialogs no longer close when a text selection ends outside them.</li>
+  <li>Without internet, generating a script with Pro nodes no longer pauses for about 15 seconds while the license check times out.</li>
+</ul>
+
+<h3>For webhook bots</h3>
+<div class="callout">
+  Scripts already on TradingView don't change by themselves: regenerate your strategies and recreate their alerts to get these fixes. When creating the alert, choose <strong>"alert() function calls only"</strong>.
+</div>
+<ul>
+  <li>Alert messages now carry real values: before, the ticker and price arrived as the literal text <code>{{ticker}}</code> and <code>{{close}}</code>, and the default message was not valid JSON.</li>
+  <li>New fields <code>qty</code> and <code>amount</code> follow the Order size in the strategy's TradingView settings; exit alerts include the closed position's <code>qty</code>.</li>
+  <li>With trailing on, <code>tp</code> is <code>null</code> and the new <code>trail_activation</code> field carries the level.</li>
+  <li>Custom message templates can use the usual TradingView names (<code>{{ticker}}</code>, <code>{{close}}</code>, <code>{{time}}</code>, <code>{{strategy.order.action}}</code>…), which are now filled in.</li>
+  <li>Entry alerts no longer fire again while a position is already open, and exit alerts no longer fire while flat, so a bot can't double a position the backtest never had.</li>
+</ul>
+
+<h2>0.1.1 <span class="version-date">July 2026</span></h2>
+<ul>
+  <li>First public release on the Chrome Web Store.</li>
+</ul>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <div>© <span id="year"></span> Pine Node Editor. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="guides.html">Guides</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var CHROME_STORE_URL = 'https://chromewebstore.google.com/detail/pine-node-editor/olemagaijdihojihbolpjdfgeneikojc';
+
+  document.querySelectorAll('.js-install').forEach(function (a) {
+    a.href = CHROME_STORE_URL;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+</script>
+
+</body>
+</html>
