@@ -196,37 +196,31 @@
     color: var(--text-muted);
   }
 
-  .next-update {
-    max-width: 620px;
+  .plans-glance {
+    max-width: 760px;
     margin: 28px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    text-align: left;
+  }
+  .plan-glance {
     padding: 14px 18px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--bg-card);
-    text-align: left;
-    font-size: 14px;
-    color: var(--text-muted);
   }
-  .next-update-tag {
-    display: inline-block;
-    margin-bottom: 8px;
-    padding: 3px 10px;
-    border-radius: 100px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 600;
+  .plan-glance.pro {
+    border-color: rgba(79,195,247,0.6);
+    background: linear-gradient(180deg, rgba(79,195,247,0.12), var(--bg-card) 70%);
+    box-shadow: 0 14px 40px -18px rgba(79,195,247,0.55);
   }
-  .next-update ul {
-    margin: 0;
-    padding-left: 18px;
-    display: grid;
-    gap: 4px;
-  }
-  .next-update strong {
-    color: var(--text);
-    font-weight: 600;
-  }
+  .plan-glance-tag { font-weight: 500 !important; color: var(--text-muted) !important; }
+  .plan-glance-name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .plan-glance-name span { font-weight: 600; font-size: 13px; color: var(--accent); margin-left: 6px; }
+  .plan-glance p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--text-muted); }
+  .plan-glance strong { color: var(--text); font-weight: 600; }
+  @media (max-width: 640px) { .plans-glance { grid-template-columns: 1fr; } }
 
   @media (max-width: 640px) {
     h1 { font-size: 34px; }
@@ -487,16 +481,17 @@
     padding: 32px;
   }
   .price-card.pro {
-    border-color: rgba(76,175,80,0.4);
-    background: linear-gradient(180deg, rgba(76,175,80,0.06), var(--bg-card) 40%);
+    border-color: rgba(79,195,247,0.6);
+    background: linear-gradient(180deg, rgba(79,195,247,0.12), var(--bg-card) 45%);
+    box-shadow: 0 18px 50px -22px rgba(79,195,247,0.55);
     position: relative;
   }
   .price-badge {
     position: absolute;
     top: -12px;
     right: 24px;
-    background: var(--pro);
-    color: #07220c;
+    background: var(--accent);
+    color: #07222c;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.4px;
@@ -523,7 +518,7 @@
     color: var(--accent);
     font-weight: 700;
   }
-  .price-card.pro li::before { color: var(--pro); }
+  .price-card.pro li::before { color: var(--accent); }
   .price-card .btn { width: 100%; }
 
   /* ---------- Contact ---------- */
@@ -567,7 +562,7 @@
 
 <header>
   <nav>
-    <div class="logo">
+    <a href="#" class="logo" title="Back to top">
       <svg class="logo-mark" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
@@ -585,11 +580,12 @@
         <circle cx="93" cy="73" r="13.5" fill="#4fc3f7"/>
       </svg>
       Pine Node Editor
-    </div>
+    </a>
     <div class="nav-links">
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="how-it-works.html">Tutorial</a>
+      <a href="guides.html">Guides</a>
       <a href="#pricing">Pricing</a>
       <a href="#contact">Contact</a>
     </div>
@@ -604,7 +600,7 @@
     <span class="eyebrow">⚡ For TradingView traders</span>
     <h1>Build Pine Script strategies<br><span class="grad">without writing code</span></h1>
     <p class="sub">
-      Pine Node Editor is a visual, node-based canvas for TradingView strategies.
+      Turn a trading idea into a TradingView strategy you can backtest in minutes.
       Drag in indicators and conditions, wire up your logic, and export clean,
       ready-to-paste Pine Script v6 — no syntax, no boilerplate.
     </p>
@@ -614,15 +610,15 @@
     </div>
     <div class="hero-note">Free tier available · Pro from €10/month · Desktop only (Chrome, Edge, Brave & other Chromium browsers)</div>
 
-    <!-- Pre-release teaser: replace with the real feature section when the update ships. -->
-    <div class="next-update">
-      <span class="next-update-tag">Coming in the next update</span>
-      <ul>
-        <li><strong>AI Assistant</strong>: describe a strategy in plain words, and ChatGPT, Claude, Gemini or Grok drafts the graph for you to check</li>
-        <li><strong>Higher-timeframe filters</strong>, e.g. a 4H trend on a 15m chart, with no lookahead</li>
-        <li><strong>Smarter exits</strong>: close only longs or only shorts, or after N bars in a trade</li>
-        <li><strong>Try Pro for free</strong>: 5 generations a month with Pro nodes on the Free plan</li>
-      </ul>
+    <div class="plans-glance">
+      <div class="plan-glance">
+        <div class="plan-glance-name">Free <span class="plan-glance-tag">to get to know the editor</span></div>
+        <p>The core nodes, the AI Assistant, and 5 generations a month with Pro nodes, so you can try everything before you decide.</p>
+      </div>
+      <div class="plan-glance pro">
+        <div class="plan-glance-name">Pro <span>€10/month</span></div>
+        <p><strong>Unlimited generation.</strong> Build and generate as many strategies as you want, with every node and feature. Cancel anytime.</p>
+      </div>
     </div>
 
     <div class="mockup">
@@ -697,32 +693,47 @@
       <div class="feature-card">
         <div class="feature-icon">◆</div>
         <h3>Visual node canvas</h3>
-        <p>Drag nodes onto the canvas and connect them like a flowchart — indicators, conditions, and actions all as reusable blocks.</p>
+        <p>Drag nodes onto the canvas and connect them like a flowchart. Every rule is a block you placed yourself, so nothing in the strategy is a black box.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✦</div>
+        <h3>AI Assistant</h3>
+        <p>Describe a strategy in plain words and let ChatGPT, Claude, Gemini or Grok draft the graph. The editor checks it and tells you what it will really do before you load it.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">≡</div>
-        <h3>Full indicator library</h3>
-        <p>RSI, MACD, EMA/SMA, Bollinger Bands, ATR and more — configure parameters directly on each node, no lookup tables needed.</p>
+        <h3>24 indicators, any timeframe</h3>
+        <p>EMA, RSI, MACD, SuperTrend, Bollinger Bands, ADX, Ichimoku and more, with higher-timeframe filters such as a 4H trend on a 15m chart, without lookahead.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⛨</div>
+        <h3>Risk management built in</h3>
+        <p>Take-profit, stop-loss, trailing stop and break-even in % or ATR, plus exits by signal, by side or after N bars. Levels are adjustable on the chart without regenerating.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">⇄</div>
-        <h3>Logic & conditions</h3>
-        <p>Compare series, combine conditions with AND/OR, and branch entries and exits without writing a single if-statement.</p>
+        <h3>Webhook-ready alerts</h3>
+        <p>Every entry and exit signal sends a JSON alert ready for trading bots, with order size and take-profit / stop-loss levels. Use your own message format if your bot needs one.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">▤</div>
-        <h3>One-click Pine Script export</h3>
-        <p>Compile your graph straight to Pine Script v6, ready to paste into TradingView's editor and run.</p>
+        <h3>Honest by default</h3>
+        <p>Clean Pine Script v6 that trades on closed bars, includes commission and slippage, and never peeks at future data, so the code itself doesn't flatter your backtest. It's readable, too: a practical way to learn how Pine works.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">⤓</div>
-        <h3>Save & reload graphs</h3>
-        <p>Your strategy graphs are saved locally in the browser, so you can pick up exactly where you left off. Export to a file (Pro) if you want a portable backup.</p>
+        <div class="feature-icon">✓</div>
+        <h3>Catches mistakes as you build</h3>
+        <p>A node that breaks one of TradingView's rules is outlined in red the moment it happens, with what to fix. Logic that compiles but can't work, like a trend filter that is always true, is marked too, and every strategy is described in plain words.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">⌘</div>
-        <h3>Runs where you already work</h3>
-        <p>A lightweight Chrome extension — no separate app to install, no account required to get started.</p>
+        <div class="feature-icon">▦</div>
+        <h3>Dashboard on the chart</h3>
+        <p>A panel on your TradingView chart with each entry condition marked ✓ or ✗ on the latest bar, so you see why the strategy did or didn't enter, plus stop-loss and take-profit lines while a trade is open. Pro.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◎</div>
+        <h3>Private, no account</h3>
+        <p>Start without signing up. Your strategies stay in your own browser, not on our servers, and the AI Assistant works through the chat you already use, with no API key.</p>
       </div>
     </div>
   </div>
@@ -767,30 +778,35 @@
     <div class="section-head">
       <div class="kicker">Pricing</div>
       <h2>Start free, upgrade when you need more</h2>
-      <p>No lifetime deals, no hidden fees — a single Pro plan that unlocks the full node catalog and export.</p>
+      <p>Free is for getting to know the editor. Pro lifts the generation limit: build as much as you want.</p>
     </div>
     <div class="pricing">
       <div class="price-card">
         <h3>Free</h3>
-        <div class="desc">For getting familiar with the editor</div>
+        <div class="desc">For getting to know the editor</div>
         <div class="price-amount">€0</div>
         <ul>
-          <li>Core node palette</li>
-          <li>Visual canvas & wiring</li>
-          <li>Local graph saving</li>
-          <li>Basic indicators & conditions</li>
+          <li>Visual canvas with 24 Free nodes: EMA, SMA, RSI, ATR, conditions, logic, risk management, alerts</li>
+          <li>Unlimited Pine Script generation with Free nodes</li>
+          <li>Live checks that catch mistakes while you build</li>
+          <li>5 generations a month with Pro nodes, to try everything</li>
+          <li>AI Assistant</li>
+          <li>Local saving and graph import</li>
         </ul>
         <a href="#" class="btn js-install">Get started</a>
       </div>
       <div class="price-card pro">
         <span class="price-badge">Pro</span>
         <h3>Pro</h3>
-        <div class="desc">For traders shipping real strategies</div>
+        <div class="desc">Unlimited generation: build as much as you want</div>
         <div class="price-amount">€10<span>/month</span></div>
         <ul>
-          <li>Full node catalog</li>
-          <li>Pine Script compile & export</li>
-          <li>Graph import / export</li>
+          <li>Everything in Free</li>
+          <li>Unlimited generation with all 53 nodes</li>
+          <li>20 more indicators: MACD, SuperTrend, Bollinger Bands, ADX, Stochastic, Ichimoku, VWAP, Donchian…</li>
+          <li>Higher-timeframe filters, Position State (time-based exits), Rising / Falling, Cooldown, session filter</li>
+          <li>Dashboard on the chart: entry checklist, open position, stop-loss and take-profit lines</li>
+          <li>Graph export to a file</li>
           <li>Use on up to 3 devices</li>
         </ul>
         <a href="#" class="btn btn-primary js-checkout">Go Pro</a>
@@ -829,6 +845,8 @@
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
         <a href="#contact">Contact</a>
+        <a href="guides.html">Guides</a>
+        <a href="changelog.html">Changelog</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
       </div>
