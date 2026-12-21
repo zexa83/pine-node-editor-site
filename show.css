@@ -1,0 +1,101 @@
+/* Step-by-step shows of the real editor (How it works, home page).
+   Frames: img/how-it-works/*.webp; steps and boxes: show.js. */
+
+/* ── Shows: the editor itself, frame by frame (real screenshots) ── */
+.shows{ max-width:1000px; margin:0 auto 64px; padding:0 24px; }
+.show-tabs{ display:flex; gap:8px; justify-content:center; margin-bottom:18px; flex-wrap:wrap; }
+.show-tab{
+  font:inherit; font-size:14px; font-weight:600; cursor:pointer;
+  padding:9px 18px; border-radius:999px;
+  background:transparent; color:#8a8f9b; border:1px solid #2c2f39;
+  transition:all .15s;
+}
+.show-tab:hover{ color:#e8e9ed; }
+.show-tab[aria-selected="true"]{ background:rgba(79,195,247,.12); color:#4fc3f7; border-color:#4fc3f7; }
+.show-stage{
+  position:relative; aspect-ratio:16/9; overflow:hidden;
+  background:#0e0f13;
+}
+.show-layer{
+  position:absolute; inset:0;
+  transform-origin:0 0;
+  transition:transform .9s cubic-bezier(.4,0,.2,1), filter .5s;
+}
+.show-frame{
+  position:absolute; inset:0; width:100%; height:100%;
+  opacity:0; transition:opacity .45s;
+  user-select:none; -webkit-user-drag:none;
+}
+.show-frame.on{ opacity:1; }
+.show-layer.dim{ filter:brightness(.35) blur(1px); }
+.show-ring{
+  position:absolute; border-radius:8px; pointer-events:none;
+  border:2px solid #4fc3f7;
+  box-shadow:0 0 0 4px rgba(79,195,247,.22), 0 0 24px rgba(79,195,247,.35);
+  opacity:0; transition:opacity .35s;
+}
+.show-ring.on{ opacity:1; animation:ringPulse 1.6s ease-in-out infinite; }
+@keyframes ringPulse{ 50%{ box-shadow:0 0 0 7px rgba(79,195,247,.12), 0 0 30px rgba(79,195,247,.45); } }
+.show-cursor{
+  position:absolute; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%;
+  background:rgba(255,255,255,.92); box-shadow:0 0 0 3px rgba(255,255,255,.22), 0 2px 8px rgba(0,0,0,.6);
+  pointer-events:none; opacity:0;
+  transition:left .7s cubic-bezier(.4,0,.2,1), top .7s cubic-bezier(.4,0,.2,1), opacity .3s;
+}
+.show-cursor.on{ opacity:1; }
+.show-cursor.click{ animation:cursorClick .45s ease-out; }
+@keyframes cursorClick{ 40%{ transform:scale(.7); box-shadow:0 0 0 10px rgba(79,195,247,.35); } }
+
+/* "any AI chat" step: drawn here, the editor isn't involved */
+.show-chat{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-46%);
+  width:min(78%,560px);
+  background:#15171d; border:1px solid #2c2f39; border-radius:14px;
+  box-shadow:0 24px 60px -12px rgba(0,0,0,.7);
+  padding:14px 16px 16px; font-size:13px;
+  opacity:0; transition:opacity .45s, transform .45s; pointer-events:none;
+}
+.show-chat.on{ opacity:1; transform:translate(-50%,-50%); }
+.chat-head{ font-size:11px; color:#8a8f9b; text-transform:uppercase; letter-spacing:.8px; margin-bottom:10px; }
+.chat-msg{ border-radius:12px; padding:9px 12px; margin-top:8px; line-height:1.45; }
+.chat-you{ margin-left:22%; background:#2a2d36; color:#e8e9ed; }
+.chat-ai{ margin-right:10%; background:#0e0f13; border:1px solid #2c2f39; color:#8a8f9b;
+  font-family:"Cascadia Code",Consolas,monospace; font-size:11.5px; white-space:pre; overflow:hidden; }
+.chat-ai .k{ color:#ce93d8; } .chat-ai .s{ color:#c3e88d; }
+.show-chat.on .chat-ai{ animation:chatIn .6s .9s both; }
+@keyframes chatIn{ from{ opacity:0; transform:translateY(6px); } }
+@media(max-width:600px){ .show-chat{ font-size:11px; padding:10px 12px; } .chat-ai{ font-size:9.5px; } }
+
+.show-foot{
+  display:flex; align-items:center; gap:14px;
+  padding:14px 16px; border-top:1px solid #2c2f39; background:#16181f;
+}
+.show-n{ font-size:12px; font-weight:700; color:#4fc3f7; min-width:34px; font-variant-numeric:tabular-nums; }
+.show-text{ flex:1; margin:0; font-size:14.5px; color:#e8e9ed; min-height:2.9em; display:flex; align-items:center; }
+.show-ctrls{ display:flex; gap:6px; flex:none; }
+.show-btn{
+  width:34px; height:34px; border-radius:8px; cursor:pointer;
+  background:#2a2d36; border:1px solid #2c2f39; color:#e8e9ed;
+  display:inline-flex; align-items:center; justify-content:center; padding:0;
+}
+.show-btn:hover{ background:#383c47; }
+.show-btn svg{ width:15px; height:15px; fill:currentColor; }
+.show-dots{ display:flex; gap:6px; justify-content:center; padding:0 16px 14px; background:#16181f; }
+.show-dot{ width:22px; height:4px; border-radius:2px; border:0; padding:0; cursor:pointer; background:#383c47; }
+.show-dot.on{ background:#4fc3f7; }
+.show-note{ text-align:center; font-size:12.5px; color:#8a8f9b; margin:12px 0 0; }
+@media(max-width:600px){
+  .show-foot{ flex-wrap:wrap; gap:10px; }
+  .show-text{ flex-basis:100%; order:-1; font-size:13.5px; }
+  .show-ctrls{ margin-left:auto; }
+}
+
+
+/* the window frame around a show (same look as the boxes on How it works) */
+.show{ background:#1a1c22; border:1px solid #2c2f39; border-radius:12px; overflow:hidden; position:relative; }
+.show .vis-bar{ display:flex; align-items:center; gap:6px; padding:9px 12px; background:#16181f; border-bottom:1px solid #2c2f39; }
+.show .vis-dot{ width:9px; height:9px; border-radius:50%; }
+.show .vis-dot:nth-child(1){ background:#e5737388; }
+.show .vis-dot:nth-child(2){ background:#f2c66d88; }
+.show .vis-dot:nth-child(3){ background:#4caf5088; }
+.show .vis-label{ font-size:11px; color:#8a8f9b; margin-left:8px; flex:1; text-align:center; }
