@@ -101,13 +101,23 @@
   .footer-links { display: flex; gap: 20px; }
   .footer-links a { color: var(--text-muted); }
   .footer-links a:hover { color: var(--text); }
+  .g-search { margin: 8px 0 8px; }
+  .g-search-box { display: flex; align-items: center; gap: 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 0 14px; }
+  .g-search-box:focus-within { border-color: var(--accent); }
+  .g-search-box svg { width: 18px; height: 18px; color: var(--text-muted); flex: none; }
+  .g-search-box input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text); font: inherit; font-size: 16px; padding: 13px 0; }
+  .g-search-box input::placeholder { color: var(--text-muted); }
+  #g-results .guide-list { margin-top: 14px; }
+  #g-results .g-in { font-size: 12.5px; color: var(--text-muted); margin-bottom: 2px; }
+  #g-results .g-none { margin-top: 14px; color: var(--text-muted); }
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<header>
+<header class="site-header">
   <nav>
-    <a href="index.html" class="logo">
+    <a href="index.html" class="logo" translate="no">
       <svg class="logo-mark" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
@@ -128,42 +138,75 @@
     </a>
     <div class="nav-links">
       <a href="index.html">Home</a>
-      <a href="how-it-works.html">Tutorial</a>
-      <a href="guides.html">Guides</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="guides.html" aria-current="page">Guides</a>
       <a href="index.html#pricing">Pricing</a>
     </div>
-    <a href="#" class="btn btn-primary js-install" title="Chrome Web Store — also works in Edge, Brave, Opera and other Chromium browsers">Add to Chrome</a>
+    <div class="nav-right">
+      <a href="#" class="btn btn-primary js-install nav-install" title="Chrome Web Store — also works in Edge, Brave, Opera and other Chromium browsers">Add to Chrome</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+        <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
   </nav>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a class="m-link" href="index.html">Home</a>
+    <a class="m-link" href="how-it-works.html">How it works</a>
+    <a class="m-link" href="guides.html" aria-current="page">Guides</a>
+    <a class="m-link" href="index.html#pricing">Pricing</a>
+    <a href="#" class="btn btn-primary js-install m-install">Add to Chrome</a>
+    <p class="m-note">Runs in desktop Chrome, Edge, Brave and other Chromium browsers.</p>
+  </div>
 </header>
 
 <div class="legal-hero">
   <div class="kicker">Help</div>
   <h1>Guides</h1>
-  <div class="updated">Everything that happens after you build a graph.</div>
+  <div class="updated">How to do a specific thing, step by step.</div>
 </div>
 
 <div class="legal-content">
-<p>Practical guides for building, testing and automating TradingView strategies with Pine Node Editor. New to the editor? Start with the <a href="how-it-works.html">step-by-step tutorial</a>.</p>
+<p>Short, practical answers. New here? <a href="how-it-works.html">How it works</a> shows the whole path in a minute.</p>
+
+<div class="g-search">
+  <label class="g-search-box">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="search" id="g-q" placeholder="Search the guides, e.g. trailing stop, webhook, leverage" aria-label="Search the guides" autocomplete="off" enterkeyhint="search">
+  </label>
+  <div id="g-results" aria-live="polite"></div>
+</div>
+<div id="g-lists">
+
+<h2>Getting started</h2>
 <ul class="guide-list">
   <li><a href="guide-tradingview-setup.html">From the editor to a TradingView chart</a><p>Generate the Pine Script, add it to a chart, read the Strategy Tester, and change settings without regenerating.</p></li>
+  <li><a href="guide-ai-assistant.html">Building strategies with the AI Assistant</a><p>Describe a strategy in plain words and let ChatGPT, Claude, Gemini or Grok draft the graph, then check it before you trade it.</p></li>
+  <li><a href="guide-tips.html">Tips &amp; shortcuts</a><p>Templates, live checks, undo and autosave, saving and export, the Dashboard, leverage: the small things that save time.</p></li>
+</ul>
+
+<h2>Going further</h2>
+<ul class="guide-list">
   <li><a href="guide-risk-management.html">Take-profit, stop-loss, trailing stop and exits</a><p>How Risk Config works in % or ATR, how take-profit and trailing combine, break-even, leverage, and exits by signal, side or time.</p></li>
+  <li><a href="guide-backtesting.html">Can I trust this backtest?</a><p>Why so many simple strategies look profitable, and quick checks that separate a real edge from a lucky fit, no paid plan needed.</p></li>
   <li><a href="guide-webhook-alerts.html">TradingView alerts and webhooks for trading bots</a><p>Set up alerts step by step, the JSON your bot receives, message templates, and what Binance Signal Trading can and can't do.</p></li>
-  <li><a href="guide-backtesting.html">Can I trust this backtest?</a><p>Why so many simple strategies look profitable, and quick checks that separate a real edge from a lucky fit — no paid plan needed.</p></li>
-  <li><a href="guide-ai-assistant.html">Building strategies with the AI Assistant</a><p>Describe a strategy in plain words and let ChatGPT, Claude, Gemini or Grok draft the graph — then check it before you trade it.</p></li>
 </ul>
 </div>
+</div>
 
-<footer>
-  <div class="wrap">
+<footer class="site-footer">
+  <div class="footer-wrap">
     <div class="footer-row">
-      <div>© <span id="year"></span> Pine Node Editor. All rights reserved.</div>
-      <div class="footer-links">
+      <div><span translate="no">©</span> <span id="year">2026</span> <span translate="no">Pine Node Editor</span>. All rights reserved.</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="how-it-works.html">How it works</a>
         <a href="guides.html">Guides</a>
-        <a href="changelog.html">Changelog</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+        <a href="index.html#pricing">Pricing</a>
         <a href="index.html#contact">Contact</a>
-      </div>
+        <a href="changelog.html">Changelog</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
     </div>
   </div>
 </footer>
@@ -180,5 +223,89 @@
   });
 </script>
 
+<script>
+  // Search across the guides: loads them once (same site, a few KB each),
+  // splits them at their section headings and matches every word typed.
+  (function () {
+    var GUIDES = ['guide-tradingview-setup.html', 'guide-ai-assistant.html', 'guide-tips.html',
+      'guide-risk-management.html', 'guide-backtesting.html', 'guide-webhook-alerts.html'];
+    var q = document.getElementById('g-q'), out = document.getElementById('g-results'), lists = document.getElementById('g-lists');
+    var sections = null, loading = null, timer = null;
+
+    function load() {
+      if (loading) return loading;
+      loading = Promise.all(GUIDES.map(function (url) {
+        return fetch(url).then(function (r) { return r.text(); }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var title = (doc.querySelector('h1') || {}).textContent || url;
+          var res = [], cur = { guide: title, url: url, head: title, id: '', text: '', snip: '' };
+          var body = doc.querySelector('.legal-content');
+          if (!body) return res;
+          // keep table cells and list items apart, so their text doesn't run together
+          body.querySelectorAll('td, th, li').forEach(function (n) { n.append(' '); });
+          body.querySelectorAll('tr').forEach(function (n) { n.append('. '); });
+          Array.prototype.forEach.call(body.children, function (el) {
+            if (el.classList.contains('see-also')) return;
+            if (el.tagName === 'H2') { res.push(cur); cur = { guide: title, url: url, head: el.textContent, id: el.id, text: '', snip: '' }; }
+            else {
+              var t = ' ' + el.textContent.replace(/\s+/g, ' ');
+              cur.text += t;
+              if (el.tagName !== 'TABLE' && !el.querySelector('table')) cur.snip += t; // snippets read as sentences, not table cells
+            }
+          });
+          res.push(cur);
+          return res;
+        }).catch(function () { return []; });
+      })).then(function (all) { sections = [].concat.apply([], all); });
+      return loading;
+    }
+    // "trailing" also finds "trail", "leveraged" finds "leverage": first 5 letters of long words
+    function stem(w) { return w.length >= 6 ? w.slice(0, 5) : w; }
+    function esc(t) { return t.replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+
+    function search(text) {
+      var words = text.toLowerCase().split(/[^a-z0-9%]+/).filter(function (w) { return w.length > 1; }).map(stem);
+      if (!words.length) return [];
+      var found = [];
+      sections.forEach(function (s) {
+        var head = (s.guide + ' ' + s.head).toLowerCase(), all = (head + ' ' + s.text).toLowerCase();
+        if (!words.every(function (w) { return all.indexOf(w) !== -1; })) return;
+        var score = 0;
+        words.forEach(function (w) { if (head.indexOf(w) !== -1) score += 10; score += all.split(w).length - 1; });
+        var best = '', bestHits = -1;
+        ((s.snip || s.text).match(/[^.!?]+[.!?]*/g) || []).forEach(function (sent) {
+          // most words found wins; among equals, a real sentence beats a table heading
+          var l = sent.toLowerCase(), hits = words.filter(function (w) { return l.indexOf(w) !== -1; }).length * 1000 + Math.min(sent.trim().length, 160);
+          if (hits > bestHits) { bestHits = hits; best = sent; }
+        });
+        best = best.trim();
+        if (best.length > 180) best = best.slice(0, 177).replace(/\s+\S*$/, '') + '…';
+        found.push({ s: s, score: score, line: best });
+      });
+      return found.sort(function (a, b) { return b.score - a.score; }).slice(0, 8);
+    }
+
+    function render() {
+      var text = q.value.trim();
+      lists.hidden = !!text;
+      if (!text) { out.innerHTML = ''; return; }
+      load().then(function () {
+        if (q.value.trim() !== text) return;
+        var r = search(text);
+        out.innerHTML = r.length
+          ? '<ul class="guide-list">' + r.map(function (x) {
+              var same = x.s.head === x.s.guide;
+              return '<li><div class="g-in">' + esc(x.s.guide) + '</div><a href="' + x.s.url + (x.s.id ? '#' + x.s.id : '') + '">' +
+                esc(same ? x.s.guide : x.s.head) + '</a><p>' + esc(x.line) + '</p></li>';
+            }).join('') + '</ul>'
+          : '<p class="g-none">Nothing found. Try another word, or write to <a href="mailto:support@pinenodeeditor.com">support@pinenodeeditor.com</a>.</p>';
+      });
+    }
+    q.addEventListener('focus', load, { once: true });
+    q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(render, 120); });
+    q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { q.value = ''; render(); } });
+  })();
+</script>
+<script src="site.js"></script>
 </body>
 </html>

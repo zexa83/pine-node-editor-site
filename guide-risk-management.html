@@ -102,12 +102,13 @@
   .footer-links a { color: var(--text-muted); }
   .footer-links a:hover { color: var(--text); }
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<header>
+<header class="site-header">
   <nav>
-    <a href="index.html" class="logo">
+    <a href="index.html" class="logo" translate="no">
       <svg class="logo-mark" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
@@ -128,12 +129,26 @@
     </a>
     <div class="nav-links">
       <a href="index.html">Home</a>
-      <a href="how-it-works.html">Tutorial</a>
-      <a href="guides.html">Guides</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="guides.html" aria-current="page">Guides</a>
       <a href="index.html#pricing">Pricing</a>
     </div>
-    <a href="#" class="btn btn-primary js-install" title="Chrome Web Store — also works in Edge, Brave, Opera and other Chromium browsers">Add to Chrome</a>
+    <div class="nav-right">
+      <a href="#" class="btn btn-primary js-install nav-install" title="Chrome Web Store — also works in Edge, Brave, Opera and other Chromium browsers">Add to Chrome</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+        <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
   </nav>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a class="m-link" href="index.html">Home</a>
+    <a class="m-link" href="how-it-works.html">How it works</a>
+    <a class="m-link" href="guides.html" aria-current="page">Guides</a>
+    <a class="m-link" href="index.html#pricing">Pricing</a>
+    <a href="#" class="btn btn-primary js-install m-install">Add to Chrome</a>
+    <p class="m-note">Runs in desktop Chrome, Edge, Brave and other Chromium browsers.</p>
+  </div>
 </header>
 
 <div class="legal-hero">
@@ -145,13 +160,13 @@
 <div class="legal-content">
 <p>Connect a <strong>Risk Config</strong> node to the <code>config</code> input of your Long and Short Signal nodes. Its values become inputs in the strategy's TradingView Settings, so you can tune them on the chart.</p>
 
-<h2>Units: % of price or ATR</h2>
+<h2 id="units-of-price-or-atr">Units: % of price or ATR</h2>
 <ul>
   <li><strong>% of price</strong> (default): take-profit 2 means +2% from the entry price.</li>
   <li><strong>ATR multiple</strong>: connect an <strong>ATR</strong> node to Risk Config's <code>atr</code> input and switch "Stop units". Take-profit 3 then means 3 × the current ATR. Stops adapt to volatility instead of using the same % in quiet and wild markets.</li>
 </ul>
 
-<h2>How take-profit and trailing stop combine</h2>
+<h2 id="how-take-profit-and-trailing-stop-combine">How take-profit and trailing stop combine</h2>
 <div class="table-wrap"><table>
   <tr><th>Take-profit</th><th>Trailing stop</th><th>What happens</th></tr>
   <tr><td>set</td><td>0</td><td>A normal take-profit order.</td></tr>
@@ -161,41 +176,43 @@
 </table></div>
 <p>Example in ATR mode: take-profit 3, trailing 0.5 → once the trade is 3 ATR in profit, a stop follows 0.5 ATR behind the best price. Because both values are TradingView inputs, setting trailing to 0 on the chart turns take-profit back into a normal limit order without regenerating.</p>
 
-<h2>Stop-loss and break-even</h2>
+<h2 id="stop-loss-and-break-even">Stop-loss and break-even</h2>
 <ul>
   <li><strong>Stop-loss</strong> is a resting stop order at the set distance from the entry price. 0 disables it — the strategy then has no limit on a losing trade.</li>
   <li><strong>Break-even trigger</strong>: once a bar closes that far in profit, the stop moves to the entry price and stays there even if price pulls back.</li>
 </ul>
 
-<h2>Leverage</h2>
+<h2 id="leverage">Leverage</h2>
 <p>Leverage in Strategy Settings scales the position size (same capital, bigger position). The editor also estimates the liquidation price (isolated margin, ignoring fees and funding) and never lets the stop sit beyond it, so a wide stop at high leverage reports the liquidation that would really happen first.</p>
 
-<h2>Exits from your own logic</h2>
+<h2 id="exits-from-your-own-logic">Exits from your own logic</h2>
 <ul>
   <li><strong>Exit Signal</strong> closes the position when its trigger is true. Choose <em>Any position</em>, <em>Long only</em> or <em>Short only</em>: "close longs when RSI &gt; 70" won't touch a short.</li>
   <li><strong>Time-based exit</strong> (Pro): <em>Position State</em> → <code>bars_in_trade</code> → Compare <code>&gt;= 20</code> → Exit Signal closes any trade still open after 20 bars.</li>
   <li><strong>Profit-based logic</strong> (Pro): Position State's <code>open_profit_pct</code> is the open trade's profit in % at the bar's close.</li>
 </ul>
 
-<h2>Reversal</h2>
+<h2 id="reversal">Reversal</h2>
 <p>By default an opposite signal is ignored while a position is open, so one noisy signal can't flip you from long to short. Turn on <strong>Allow signal reversal</strong> in Risk Config if you want the opposite signal to close the position and open the other side.</p>
 
-<h2>Things a backtest can't see</h2>
+<h2 id="things-a-backtest-can-t-see">Things a backtest can't see</h2>
 <p>TradingView's backtester doesn't know the exact price path inside a bar. When take-profit and stop-loss could both be hit in the same bar, it has to assume an order, and a very tight trailing stop usually looks better in a backtest than it does live. See <a href="guide-backtesting.html">Can I trust this backtest?</a></p>
-<p class="see-also">More guides: <a href="guides.html">all guides</a> · <a href="how-it-works.html">step-by-step tutorial</a> · <a href="changelog.html">what's new</a></p>
+<p class="see-also">More guides: <a href="guides.html">all guides</a> · <a href="how-it-works.html">how it works</a> · <a href="changelog.html">what's new</a></p>
 </div>
 
-<footer>
-  <div class="wrap">
+<footer class="site-footer">
+  <div class="footer-wrap">
     <div class="footer-row">
-      <div>© <span id="year"></span> Pine Node Editor. All rights reserved.</div>
-      <div class="footer-links">
+      <div><span translate="no">©</span> <span id="year">2026</span> <span translate="no">Pine Node Editor</span>. All rights reserved.</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="how-it-works.html">How it works</a>
         <a href="guides.html">Guides</a>
-        <a href="changelog.html">Changelog</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+        <a href="index.html#pricing">Pricing</a>
         <a href="index.html#contact">Contact</a>
-      </div>
+        <a href="changelog.html">Changelog</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
     </div>
   </div>
 </footer>
@@ -212,5 +229,6 @@
   });
 </script>
 
+<script src="site.js"></script>
 </body>
 </html>

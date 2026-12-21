@@ -98,12 +98,13 @@
   .footer-links a { color: var(--text-muted); }
   .footer-links a:hover { color: var(--text); }
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<header>
+<header class="site-header">
   <nav>
-    <a href="index.html" class="logo">
+    <a href="index.html" class="logo" translate="no">
       <svg class="logo-mark" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
@@ -124,12 +125,26 @@
     </a>
     <div class="nav-links">
       <a href="index.html">Home</a>
-      <a href="how-it-works.html">Tutorial</a>
+      <a href="how-it-works.html">How it works</a>
       <a href="guides.html">Guides</a>
       <a href="index.html#pricing">Pricing</a>
     </div>
-    <a href="#" class="btn btn-primary js-install" title="Chrome Web Store — also works in Edge, Brave, Opera and other Chromium browsers">Add to Chrome</a>
+    <div class="nav-right">
+      <a href="#" class="btn btn-primary js-install nav-install" title="Chrome Web Store — also works in Edge, Brave, Opera and other Chromium browsers">Add to Chrome</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+        <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
   </nav>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a class="m-link" href="index.html">Home</a>
+    <a class="m-link" href="how-it-works.html">How it works</a>
+    <a class="m-link" href="guides.html">Guides</a>
+    <a class="m-link" href="index.html#pricing">Pricing</a>
+    <a href="#" class="btn btn-primary js-install m-install">Add to Chrome</a>
+    <p class="m-note">Runs in desktop Chrome, Edge, Brave and other Chromium browsers.</p>
+  </div>
 </header>
 
 <div class="legal-hero">
@@ -156,17 +171,19 @@
 <p style="margin-top:28px">Changed your mind? You can <a href="#" class="js-install">reinstall it from the Chrome Web Store</a> any time.</p>
 </div>
 
-<footer>
-  <div class="wrap">
+<footer class="site-footer">
+  <div class="footer-wrap">
     <div class="footer-row">
-      <div>© <span id="year"></span> Pine Node Editor. All rights reserved.</div>
-      <div class="footer-links">
+      <div><span translate="no">©</span> <span id="year">2026</span> <span translate="no">Pine Node Editor</span>. All rights reserved.</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="how-it-works.html">How it works</a>
         <a href="guides.html">Guides</a>
-        <a href="changelog.html">Changelog</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+        <a href="index.html#pricing">Pricing</a>
         <a href="index.html#contact">Contact</a>
-      </div>
+        <a href="changelog.html">Changelog</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
     </div>
   </div>
 </footer>
@@ -216,5 +233,6 @@
   })();
 </script>
 
+<script src="site.js"></script>
 </body>
 </html>

@@ -1,0 +1,57 @@
+/* Shared by every page: the header menu (desktop links + phone menu).
+   Loaded after each page's own <style>, so these rules win. Colours are
+   written out because the pages name their CSS variables differently. */
+
+.site-header nav { gap: 16px; }
+.site-header .nav-links { display: flex; gap: 28px; font-size: 14px; color: #8a8f9b; }
+.site-header .nav-links a { color: #8a8f9b; transition: color .15s; }
+.site-header .nav-links a:hover,
+.site-header .nav-links a[aria-current="page"] { color: #e8e9ed; }
+.site-header .nav-right { display: flex; align-items: center; gap: 10px; }
+
+.nav-toggle {
+  display: none;
+  width: 40px; height: 40px; padding: 0;
+  align-items: center; justify-content: center;
+  border-radius: 8px; border: 1px solid #2c2f39;
+  background: #2a2d36; color: #e8e9ed; cursor: pointer;
+}
+.nav-toggle svg { width: 20px; height: 20px; }
+.nav-toggle .i-close { display: none; }
+.nav-toggle[aria-expanded="true"] .i-open { display: none; }
+.nav-toggle[aria-expanded="true"] .i-close { display: block; }
+
+.mobile-menu {
+  border-top: 1px solid #2c2f39;
+  padding: 8px 24px 20px;
+}
+.mobile-menu[hidden] { display: none; }
+.mobile-menu a.m-link {
+  display: block; padding: 13px 4px;
+  font-size: 17px; font-weight: 600; color: #e8e9ed;
+  border-bottom: 1px solid #2c2f39;
+}
+.mobile-menu a.m-link[aria-current="page"] { color: #4fc3f7; }
+.mobile-menu .m-install { margin-top: 18px; width: 100%; justify-content: center; }
+.mobile-menu .m-note { margin: 10px 0 0; font-size: 13px; color: #8a8f9b; text-align: center; }
+
+@media (max-width: 760px) {
+  .site-header .nav-links { display: none; }
+  .site-header .nav-install { display: none; }
+  .nav-toggle { display: inline-flex; }
+}
+@media (min-width: 761px) {
+  .mobile-menu { display: none !important; }
+}
+
+/* Footer links wrap on narrow screens instead of running off the page. */
+.footer-links { flex-wrap: wrap; row-gap: 8px; }
+
+/* Shared footer: same links in the same order on every page. */
+.site-footer { border-top: 1px solid #2c2f39; padding: 32px 0; text-align: left; }
+.site-footer .footer-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.site-footer .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #8a8f9b; }
+.site-footer .footer-links { display: flex; gap: 20px; }
+.site-footer .footer-links a { color: #8a8f9b; }
+.site-footer .footer-links a:hover { color: #e8e9ed; }
+@media (max-width: 760px) { .site-footer .footer-row { flex-direction: column; align-items: flex-start; } }

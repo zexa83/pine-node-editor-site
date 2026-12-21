@@ -102,12 +102,13 @@
   .footer-links a { color: var(--text-muted); }
   .footer-links a:hover { color: var(--text); }
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<header>
+<header class="site-header">
   <nav>
-    <a href="index.html" class="logo">
+    <a href="index.html" class="logo" translate="no">
       <svg class="logo-mark" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
@@ -128,12 +129,26 @@
     </a>
     <div class="nav-links">
       <a href="index.html">Home</a>
-      <a href="how-it-works.html">Tutorial</a>
-      <a href="guides.html">Guides</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="guides.html" aria-current="page">Guides</a>
       <a href="index.html#pricing">Pricing</a>
     </div>
-    <a href="#" class="btn btn-primary js-install" title="Chrome Web Store — also works in Edge, Brave, Opera and other Chromium browsers">Add to Chrome</a>
+    <div class="nav-right">
+      <a href="#" class="btn btn-primary js-install nav-install" title="Chrome Web Store — also works in Edge, Brave, Opera and other Chromium browsers">Add to Chrome</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+        <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
   </nav>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a class="m-link" href="index.html">Home</a>
+    <a class="m-link" href="how-it-works.html">How it works</a>
+    <a class="m-link" href="guides.html" aria-current="page">Guides</a>
+    <a class="m-link" href="index.html#pricing">Pricing</a>
+    <a href="#" class="btn btn-primary js-install m-install">Add to Chrome</a>
+    <p class="m-note">Runs in desktop Chrome, Edge, Brave and other Chromium browsers.</p>
+  </div>
 </header>
 
 <div class="legal-hero">
@@ -145,7 +160,7 @@
 <div class="legal-content">
 <p>Every Long, Short and Exit Signal node sends an alert message when it fires, ready for a webhook. TradingView's webhook alerts need a paid TradingView plan.</p>
 
-<h2>Create the alert</h2>
+<h2 id="create-the-alert">Create the alert</h2>
 <ol>
   <li>Add the strategy to the chart (see <a href="guide-tradingview-setup.html">From the editor to a TradingView chart</a>).</li>
   <li>Open <strong>Create alert</strong> and pick your strategy as the condition.</li>
@@ -155,7 +170,7 @@
 </ol>
 <div class="callout">After updating the extension or changing the graph, regenerate the script, replace it on the chart and <strong>recreate the alert</strong>. An existing alert keeps running the code it was created with.</div>
 
-<h2>What your bot receives</h2>
+<h2 id="what-your-bot-receives">What your bot receives</h2>
 <p>Entry (Long / Short Signal):</p>
 <pre><code>{"side":"buy","ticker":"BTCUSDT","price":67250.5,"qty":0.0148,"amount":995.3,
  "leverage":1,"tp":68595.51,"sl":66578,"trail":null,"trail_activation":null}</code></pre>
@@ -174,10 +189,10 @@
 <p>Price levels are estimated from the signal bar's close; the real fill happens at the next bar's open, so a bot that places its own orders should treat them as close estimates.</p>
 <p>Alerts fire only when the strategy really enters or exits: a repeated signal while a position is already open, or an exit signal while flat, sends nothing.</p>
 
-<h2>What the bot has to do itself</h2>
+<h2 id="what-the-bot-has-to-do-itself">What the bot has to do itself</h2>
 <p>Take-profit, stop-loss and trailing exits are resting orders inside TradingView's strategy; they don't send an alert of their own when they fill. A bot that trades for real should place or manage those exits from the levels in the entry message.</p>
 
-<h2>Custom message templates</h2>
+<h2 id="custom-message-templates">Custom message templates</h2>
 <p>To match your bot's format, write your own message in a signal node's <strong>Alert message</strong> field, or once for the whole graph in an <strong>Alert Message</strong> node. Available tokens:</p>
 <ul>
   <li>From the strategy: <code>{{side}}</code>, <code>{{qty}}</code>, <code>{{amount}}</code>, <code>{{tp}}</code>, <code>{{sl}}</code>, <code>{{trail}}</code>, <code>{{trail_activation}}</code>, <code>{{leverage}}</code></li>
@@ -188,28 +203,30 @@
  "stop":{{sl}},"take":{{tp}},"secret":"your-bot-secret"}</code></pre>
 <p>TradingView itself doesn't fill these placeholders in strategy alert() messages; the editor turns them into the real values when it generates the script, so templates copied from bot guides work as written.</p>
 
-<h2>Binance Futures Signal Trading</h2>
+<h2 id="binance-futures-signal-trading">Binance Futures Signal Trading</h2>
 <p>Binance can receive TradingView webhooks directly for USDⓈ-M futures, without a bot of your own. It only opens orders: it does not set take-profit, stop-loss or trailing, change leverage or close positions from a signal — Binance asks you to set those on the position yourself. Its message format needs your personal <code>signal_id</code> and <code>UID</code>:</p>
 <pre><code>{"symbol":"{{ticker}}","side":"buy","qty":"{{qty}}","price":"{{close}}",
  "trigger_time":"{{timenow}}","signal_id":"your-signal-id","UID":"your-uid"}</code></pre>
 <p>For fully automated exits, use your own bot or a bot service that reads take-profit, stop-loss and trailing from the message.</p>
 
-<h2>Test without a bot</h2>
+<h2 id="test-without-a-bot">Test without a bot</h2>
 <p>Open <a href="https://webhook.site" rel="noopener" target="_blank">webhook.site</a>, copy the unique URL it gives you and use it as the alert's webhook URL. Every alert that fires shows up there with the exact message your bot would get.</p>
-<p class="see-also">More guides: <a href="guides.html">all guides</a> · <a href="how-it-works.html">step-by-step tutorial</a> · <a href="changelog.html">what's new</a></p>
+<p class="see-also">More guides: <a href="guides.html">all guides</a> · <a href="how-it-works.html">how it works</a> · <a href="changelog.html">what's new</a></p>
 </div>
 
-<footer>
-  <div class="wrap">
+<footer class="site-footer">
+  <div class="footer-wrap">
     <div class="footer-row">
-      <div>© <span id="year"></span> Pine Node Editor. All rights reserved.</div>
-      <div class="footer-links">
+      <div><span translate="no">©</span> <span id="year">2026</span> <span translate="no">Pine Node Editor</span>. All rights reserved.</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="how-it-works.html">How it works</a>
         <a href="guides.html">Guides</a>
-        <a href="changelog.html">Changelog</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+        <a href="index.html#pricing">Pricing</a>
         <a href="index.html#contact">Contact</a>
-      </div>
+        <a href="changelog.html">Changelog</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
     </div>
   </div>
 </footer>
@@ -226,5 +243,6 @@
   });
 </script>
 
+<script src="site.js"></script>
 </body>
 </html>

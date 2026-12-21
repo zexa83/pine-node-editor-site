@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tips &amp; shortcuts — Pine Node Editor</title>
+<meta name="description" content="Small things that save time in Pine Node Editor: templates, live checks, undo and autosave, saving and export, alerts, the Dashboard, leverage and more.">
+<link rel="canonical" href="https://pinenodeeditor.com/guide-ai-assistant.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root {
+    --bg: #0e0f13;
+    --bg-alt: #14161c;
+    --bg-card: #1a1c22;
+    --bg-button: #2a2d36;
+    --bg-button-hover: #383c47;
+    --border: #2c2f39;
+    --text: #e8e9ed;
+    --text-muted: #8a8f9b;
+    --accent: #4fc3f7;
+    --accent-hover: #6fd1fb;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(14, 15, 19, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav {
+    max-width: 1120px; margin: 0 auto; padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--text); }
+  .logo-mark { width: 26px; height: 26px; flex: none; display: block; }
+  .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--text-muted); }
+  .nav-links a { color: var(--text-muted); }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--bg-button); color: var(--text);
+  }
+  .btn:hover { background: var(--bg-button-hover); text-decoration: none; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #07222c; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn.disabled { opacity: .55; cursor: default; pointer-events: none; }
+  @media (max-width: 700px) { .nav-links { display: none; } }
+
+  .legal-hero { max-width: 720px; margin: 0 auto; padding: 56px 24px 8px; text-align: center; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .legal-hero h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.6px; margin: 0 0 10px; }
+  .updated { font-size: 13px; color: var(--text-muted); }
+
+  .legal-content { max-width: 720px; margin: 0 auto; padding: 32px 24px 80px; }
+  .legal-content h2 { font-size: 20px; font-weight: 700; margin: 40px 0 12px; letter-spacing: -0.2px; }
+  .legal-content h2:first-child { margin-top: 0; }
+  .legal-content p { color: var(--text-muted); font-size: 15px; margin: 0 0 14px; }
+  .legal-content ul { color: var(--text-muted); font-size: 15px; margin: 0 0 14px; padding-left: 22px; }
+  .legal-content li { margin-bottom: 8px; }
+  .legal-content strong { color: var(--text); }
+  .legal-content h3 { font-size: 16px; font-weight: 700; margin: 26px 0 10px; color: var(--text); }
+  .legal-content code { background: var(--bg-card); border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; font-size: 13px; color: #c9e8ff; }
+  .legal-content pre { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; color: #c9e8ff; margin: 0 0 14px; }
+  .legal-content pre code { background: none; border: 0; padding: 0; }
+  .legal-content ol { color: var(--text-muted); font-size: 15px; margin: 0 0 14px; padding-left: 22px; }
+  .table-wrap { overflow-x: auto; margin: 0 0 14px; }
+  .legal-content table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .legal-content th, .legal-content td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .legal-content th { color: var(--text); font-weight: 600; }
+  .legal-content td { color: var(--text-muted); }
+  .guide-list { list-style: none; padding: 0 !important; display: grid; gap: 12px; }
+  .guide-list li { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin: 0 !important; }
+  .guide-list a { font-weight: 700; font-size: 16px; }
+  .guide-list p { margin: 4px 0 0 !important; font-size: 14px !important; }
+  .see-also { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-muted); }
+  .callout {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; font-size: 14px; color: var(--text-muted); margin: 0 0 14px;
+  }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0; }
+  .footer-row {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--text-muted);
+  }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { color: var(--text-muted); }
+  .footer-links a:hover { color: var(--text); }
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav>
+    <a href="index.html" class="logo" translate="no">
+      <svg class="logo-mark" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1a1c22"/>
+            <stop offset="1" stop-color="#0b0d12"/>
+          </linearGradient>
+        </defs>
+        <rect width="128" height="128" rx="28" fill="url(#logoGrad)"/>
+        <g stroke="#4fc3f7" stroke-width="6" stroke-linecap="round" opacity="0.55">
+          <line x1="38" y1="90" x2="64" y2="46"/>
+          <line x1="64" y1="46" x2="93" y2="73"/>
+        </g>
+        <circle cx="38" cy="90" r="13.5" fill="#4fc3f7"/>
+        <circle cx="64" cy="46" r="13.5" fill="#4fc3f7"/>
+        <circle cx="93" cy="73" r="13.5" fill="#4fc3f7"/>
+      </svg>
+      Pine Node Editor
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="guides.html" aria-current="page">Guides</a>
+      <a href="index.html#pricing">Pricing</a>
+    </div>
+    <div class="nav-right">
+      <a href="#" class="btn btn-primary js-install nav-install" title="Chrome Web Store — also works in Edge, Brave, Opera and other Chromium browsers">Add to Chrome</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+        <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a class="m-link" href="index.html">Home</a>
+    <a class="m-link" href="how-it-works.html">How it works</a>
+    <a class="m-link" href="guides.html" aria-current="page">Guides</a>
+    <a class="m-link" href="index.html#pricing">Pricing</a>
+    <a href="#" class="btn btn-primary js-install m-install">Add to Chrome</a>
+    <p class="m-note">Runs in desktop Chrome, Edge, Brave and other Chromium browsers.</p>
+  </div>
+</header>
+
+<div class="legal-hero">
+  <div class="kicker">Guide</div>
+  <h1>Tips &amp; shortcuts</h1>
+  <div class="updated">Small things that save time.</div>
+</div>
+
+<div class="legal-content">
+<p>New to the editor? <a href="how-it-works.html">How it works</a> shows the whole path in a minute. These are the things people usually find out later.</p>
+
+<h2 id="start-faster">Start faster</h2>
+<p><strong>Start from a template.</strong> <strong>File → New from template…</strong> loads one of five ready-made strategies built on classic techniques: EMA Crossover, RSI Oversold Bounce, Donchian Breakout and more. Edit it instead of building from scratch.</p>
+<p><strong>New strategy, not a blank page.</strong> <strong>File → New strategy</strong> starts with the essentials in place: a Price Source, a Long Signal with its Risk Config (so the stop-loss is there from the start) and Strategy Settings. <strong>Blank canvas</strong> is there too.</p>
+<p><strong>Randomize for inspiration.</strong> <strong>Randomize</strong> builds a valid random strategy. Good for seeing how different nodes combine; every random strategy compiles.</p>
+<p><strong>Indicators wire themselves.</strong> An indicator that reads a price (EMA, RSI, MACD…) connects to the Price Source when you add it, and one is added if the canvas has none. You can move the wire, e.g. for an EMA of RSI.</p>
+
+<h2 id="while-you-build">While you build</h2>
+<p><strong>Checked as you go.</strong> The status next to <strong>Generate Pine Script</strong> says where you are: the next step, <em>✕ to fix</em> (a TradingView rule is broken, outlined in red), <em>⚠ to check</em> (it compiles but probably isn't what you meant, outlined in amber) or <em>✓ Ready</em>. Click it for the list. The Properties panel of a node says what is wrong with it.</p>
+<p><strong>Undo and autosave.</strong> <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd> undo and redo everything. Your work is auto-saved: if you close the tab by accident, it comes back next time.</p>
+<p><strong>Plot any series.</strong> The <strong>Plot</strong> node draws any computed value on the chart, not just indicator outputs: connect it to Math, Highest, Lowest and so on.</p>
+
+<h2 id="saving-and-moving-strategies">Saving and moving strategies</h2>
+<p><strong>File → Save</strong> (or <kbd>Ctrl+S</kbd>) keeps named strategies; the same menu lists everything you saved. They live in this browser only, so for a real backup or another computer <strong>Export</strong> a strategy to a <code>.json</code> file (Pro) and <strong>Import</strong> it where you need it. Import is free, so anyone can load a shared or tutorial graph.</p>
+
+<h2 id="on-the-tradingview-chart">On the TradingView chart</h2>
+<p><strong>Alerts are automatic.</strong> Every Long, Short and Exit signal adds an <code>alert()</code> call to the script. Create one TradingView alert with "alert() function calls only", no code editing. The messages are ready-made JSON for trading bots: see the <a href="guide-webhook-alerts.html">webhook guide</a>.</p>
+<p><strong>See why it entered.</strong> The <strong>Dashboard</strong> node (Pro) adds a panel with each entry condition marked ✓ or ✗ on the latest bar, the open position, and stop-loss / take-profit lines while a trade is open.</p>
+<p><strong>Leverage lives in the editor.</strong> Set it in <strong>Strategy Settings</strong>: its panel shows what it means in money (size of each entry, margin, distance to liquidation). TradingView's own Leverage field changes only the margin, not the position size.</p>
+
+<h2 id="before-you-trust-a-backtest">Before you trust a backtest</h2>
+<p>A strategy that is almost always in a long trade looks great in a rising market. Compare it with simply holding before you believe it: see <a href="guide-backtesting.html">Can I trust this backtest?</a></p>
+
+<h2 id="free-and-pro">Free and Pro</h2>
+<p>Strategies with only Free nodes generate without limits. With Pro nodes in the graph, the Free plan includes 5 generations a month, so you can try everything before you decide. See <a href="index.html#pricing">Pricing</a>.</p>
+</div>
+
+<p class="see-also">More guides: <a href="guides.html">all guides</a> · <a href="how-it-works.html">how it works</a> · <a href="changelog.html">what's new</a></p>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-wrap">
+    <div class="footer-row">
+      <div><span translate="no">©</span> <span id="year">2026</span> <span translate="no">Pine Node Editor</span>. All rights reserved.</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="how-it-works.html">How it works</a>
+        <a href="guides.html">Guides</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var CHROME_STORE_URL = 'https://chromewebstore.google.com/detail/pine-node-editor/olemagaijdihojihbolpjdfgeneikojc';
+
+  document.querySelectorAll('.js-install').forEach(function (a) {
+    a.href = CHROME_STORE_URL;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+</script>
+
+<script src="site.js"></script>
+</body>
+</html>

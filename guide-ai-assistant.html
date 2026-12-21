@@ -102,12 +102,13 @@
   .footer-links a { color: var(--text-muted); }
   .footer-links a:hover { color: var(--text); }
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<header>
+<header class="site-header">
   <nav>
-    <a href="index.html" class="logo">
+    <a href="index.html" class="logo" translate="no">
       <svg class="logo-mark" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
@@ -128,12 +129,26 @@
     </a>
     <div class="nav-links">
       <a href="index.html">Home</a>
-      <a href="how-it-works.html">Tutorial</a>
-      <a href="guides.html">Guides</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="guides.html" aria-current="page">Guides</a>
       <a href="index.html#pricing">Pricing</a>
     </div>
-    <a href="#" class="btn btn-primary js-install" title="Chrome Web Store — also works in Edge, Brave, Opera and other Chromium browsers">Add to Chrome</a>
+    <div class="nav-right">
+      <a href="#" class="btn btn-primary js-install nav-install" title="Chrome Web Store — also works in Edge, Brave, Opera and other Chromium browsers">Add to Chrome</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+        <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
   </nav>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a class="m-link" href="index.html">Home</a>
+    <a class="m-link" href="how-it-works.html">How it works</a>
+    <a class="m-link" href="guides.html" aria-current="page">Guides</a>
+    <a class="m-link" href="index.html#pricing">Pricing</a>
+    <a href="#" class="btn btn-primary js-install m-install">Add to Chrome</a>
+    <p class="m-note">Runs in desktop Chrome, Edge, Brave and other Chromium browsers.</p>
+  </div>
 </header>
 
 <div class="legal-hero">
@@ -145,14 +160,14 @@
 <div class="legal-content">
 <p>The AI Assistant lets any chat AI draft a strategy graph for you. No API key or integration: you copy a prompt into the chat you already use and paste the answer back. The editor checks the result before it touches your canvas.</p>
 
-<h2>Three modes</h2>
+<h2 id="three-modes">Three modes</h2>
 <ul>
   <li><strong>New strategy</strong>: describe the idea, e.g. "buy RSI dips below 30 while price is above the 200 EMA, 2% take-profit, 1% stop-loss".</li>
   <li><strong>Modify current</strong>: the prompt includes your current graph; ask for a change ("add an ADX filter", "make it long-only"). You see every change before applying it, and Undo reverts it.</li>
   <li><strong>Explain</strong>: the editor's own plain-language reading of the current graph appears right away; the prompt asks an AI for a fuller explanation with weak spots.</li>
 </ul>
 
-<h2>Step by step</h2>
+<h2 id="step-by-step">Step by step</h2>
 <ol>
   <li>Click <strong>AI Assistant</strong> in the toolbar, describe what you want and click <strong>Copy prompt</strong>.</li>
   <li>Paste it into ChatGPT, Claude, Gemini or Grok and send it.</li>
@@ -161,7 +176,7 @@
 </ol>
 <p>Works best with ChatGPT, Claude, Gemini or Grok. Google's AI Mode in Search tends to skip details of long instructions, so expect more fixes there.</p>
 
-<h2>Check what you got</h2>
+<h2 id="check-what-you-got">Check what you got</h2>
 <p>Before loading, the editor shows <strong>what the graph will do</strong>, written from the wiring itself, not from the AI's description, and warns about likely mistakes, for example:</p>
 <ul>
   <li>longs allowed only in a SuperTrend downtrend (models often mix up SuperTrend's direction sign);</li>
@@ -170,27 +185,29 @@
 </ul>
 <p>Small slips are fixed automatically and listed, such as a misspelled node type or a number sent as text. Real problems are listed with a <strong>Copy errors for the AI</strong> button: paste them into the same chat and the AI corrects its graph, with the exact port names included so it fixes from facts.</p>
 
-<h2>Values the AI picks</h2>
+<h2 id="values-the-ai-picks">Values the AI picks</h2>
 <p>If you don't specify periods or levels, the AI uses common defaults, e.g. EMA 9/21 for short-term trading or 50/200 for trend. They're starting points, not optimized settings. Say what you want in the request, or tune the inputs on the TradingView chart.</p>
 
-<h2>Privacy</h2>
+<h2 id="privacy">Privacy</h2>
 <p>The editor doesn't send anything to an AI on its own. You decide what to paste into which chat; the prompt contains the node catalog, your request and, for Modify and Explain, your current graph.</p>
 
 <div class="callout">The AI drafts, you decide: check every node before trading. Nothing here is financial advice.</div>
-<p class="see-also">More guides: <a href="guides.html">all guides</a> · <a href="how-it-works.html">step-by-step tutorial</a> · <a href="changelog.html">what's new</a></p>
+<p class="see-also">More guides: <a href="guides.html">all guides</a> · <a href="how-it-works.html">how it works</a> · <a href="changelog.html">what's new</a></p>
 </div>
 
-<footer>
-  <div class="wrap">
+<footer class="site-footer">
+  <div class="footer-wrap">
     <div class="footer-row">
-      <div>© <span id="year"></span> Pine Node Editor. All rights reserved.</div>
-      <div class="footer-links">
+      <div><span translate="no">©</span> <span id="year">2026</span> <span translate="no">Pine Node Editor</span>. All rights reserved.</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="how-it-works.html">How it works</a>
         <a href="guides.html">Guides</a>
-        <a href="changelog.html">Changelog</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
+        <a href="index.html#pricing">Pricing</a>
         <a href="index.html#contact">Contact</a>
-      </div>
+        <a href="changelog.html">Changelog</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
     </div>
   </div>
 </footer>
@@ -207,5 +224,6 @@
   });
 </script>
 
+<script src="site.js"></script>
 </body>
 </html>
