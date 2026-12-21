@@ -89,7 +89,7 @@ nav{
 
 /* ── Page hero ──────────────────────────────────────────────── */
 .hero{
-  padding:72px 24px 56px;
+  padding:44px 24px 26px;
   text-align:center;
   max-width:680px;
   margin:0 auto;
@@ -98,7 +98,9 @@ nav{
   font-size:13px; font-weight:700; letter-spacing:1px;
   text-transform:uppercase; color:var(--accent); margin-bottom:12px;
 }
-h1{ font-size:42px; font-weight:800; letter-spacing:-.8px; margin:0 0 16px; }
+h1{ font-size:40px; font-weight:800; letter-spacing:-.8px; margin:0 0 12px; }
+/* desktop: the whole show fits in the first screen */
+@media(min-width:900px){ body .shows{ max-width:clamp(600px, calc((100vh - 420px) * 1.78), 1000px); } .hero{ padding-top:30px; } .hero .kicker{ display:none; } .show-tabs{ margin-bottom:14px; } }
 .hero p{ font-size:17px; color:var(--muted); margin:0; }
 @media(max-width:600px){
   h1{ font-size:28px; margin-bottom:10px; }
